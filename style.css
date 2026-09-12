@@ -90,7 +90,20 @@ main { max-width: 60em; margin: 1.75em auto 0; padding: 1.25em 1.4em 1.6em; back
 .paper-abstract-content h4 { margin: 0 0 .35em; font-size: .88em; font-variant: small-caps; letter-spacing: .04em; }
 .paper-abstract-content p:last-child { margin-bottom: .35em; }
 .scholar-link { margin-top: 1.4em; }
-.cv-empty { max-width: 34em; margin: 1em auto; padding: 2em; color: var(--ink-muted); background: var(--panel); border: 1px dashed var(--rule); border-radius: 5px; text-align: center; }
+.cv-header { display: flex; align-items: center; justify-content: space-between; gap: 1em; border-bottom: 2px solid #ddd; margin-bottom: 1.8em; padding-bottom: .45em; }
+.cv-header .section-label { flex: 1; margin: 0; padding: .2em 0 0; border: 0; }
+.cv-pdf-button { padding: .62em 1em; color: var(--ink-muted); background: var(--panel); border: 1px solid var(--rule); border-radius: 4px; font: 600 .72em/1.2 var(--serif); letter-spacing: .02em; }
+.cv-pdf-button:disabled { cursor: not-allowed; opacity: .62; }
+.cv-section + .cv-section { margin-top: 2.1em; }
+.cv-section > h2 { margin: 0 0 .45em; color: var(--ink); font-size: 1.15em; font-weight: 600; }
+.cv-list { border-top: 1px solid #e5e5e5; }
+.cv-item { display: grid; grid-template-columns: 10.5em 1fr; gap: 1.2em; padding: 1em 0 1.1em; border-bottom: 1px solid #e5e5e5; }
+.cv-period { color: var(--ink-muted); font-size: .78em; line-height: 1.7; }
+.cv-item h3 { margin: 0 0 .12em; font-size: 1em; font-weight: 600; line-height: 1.4; }
+.cv-organization { color: var(--accent); font-size: .86em; line-height: 1.5; }
+.cv-meta { margin-top: .12em; color: var(--ink-muted); font-size: .78em; line-height: 1.5; }
+.cv-details { margin: .48em 0 0; padding: 0; color: var(--ink-lt); font-size: .78em; line-height: 1.55; list-style: none; }
+.cv-details li + li { margin-top: .08em; }
 .writing-empty { padding: 2.5em 0 3em; color: var(--rule); font-size: 1.5em; text-align: center; }
 .talk-entry, .writing-entry { display: grid; grid-template-columns: 8em 1fr; gap: 1.2em; padding: 1em 0 1.25em; border-bottom: 1px solid #e5e5e5; }
 .talk-entry:last-child, .writing-entry:last-child { border-bottom: 0; }
@@ -150,6 +163,9 @@ main { max-width: 60em; margin: 1.75em auto 0; padding: 1.25em 1.4em 1.6em; back
   .profile-card { width: 100%; padding: .8em; }
   .profile-card img { width: min(12em, 65vw); margin: 0 auto .6em; }
   .profile-role { white-space: normal; }
+  .cv-header { align-items: flex-start; flex-direction: column; }
+  .cv-pdf-button { width: 100%; }
+  .cv-item { grid-template-columns: 1fr; gap: .18em; }
   .dated-entry { grid-template-columns: 1fr; gap: .1em; }
   .talk-entry, .writing-entry { grid-template-columns: 1fr; gap: .25em; }
   .now-grid { grid-template-columns: 1fr; }
