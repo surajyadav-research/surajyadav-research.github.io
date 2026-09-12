@@ -3,13 +3,19 @@
   const root = document.documentElement;
   const systemPreference = window.matchMedia('(prefers-color-scheme: dark)');
 
+  const cookieTheme = () => {
+    const match = document.cookie.match(/(?:^|; )suraj-color-theme=(light|dark)(?:;|$)/);
+    return match ? match[1] : null;
+  };
+
   const savedTheme = () => {
     try {
       const value = localStorage.getItem(storageKey);
-      return value === 'light' || value === 'dark' ? value : null;
+      if (value === 'light' || value === 'dark') return value;
     } catch (_) {
-      return null;
+      // Fall through to the cookie when storage is unavailable.
     }
+    return cookieTheme();
   };
 
   const applyTheme = (theme, persist) => {
@@ -21,6 +27,7 @@
       } catch (_) {
         // The theme still applies when storage is unavailable.
       }
+      document.cookie = `${storageKey}=${theme}; path=/; max-age=31536000; SameSite=Lax`;
     }
     window.dispatchEvent(new CustomEvent('site-theme-change', { detail: { theme } }));
   };

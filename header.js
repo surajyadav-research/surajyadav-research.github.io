@@ -15,13 +15,12 @@
     return `<a href="${href}"${active ? ' class="active" aria-current="page"' : ''}>${label}</a>`;
   }).join('');
 
-  const header = `<header class="site-header"><div class="site-header-inner"><a href="index.html" class="masthead-name"><em>Suraj</em> Yadav</a><div class="header-actions"><nav class="site-nav" id="primary-nav" aria-label="Primary navigation">${links}</nav><button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"><span class="theme-toggle-icon" aria-hidden="true">☾</span></button><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span></span><span class="sr-only">Toggle navigation</span></button></div></div></header>`;
+  const header = `<header class="site-header"><div class="site-header-inner"><a href="index.html" class="masthead-name"><em>Suraj</em> Yadav</a><div class="header-actions"><nav class="site-nav" id="primary-nav" aria-label="Primary navigation">${links}</nav><button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"><span class="theme-toggle-icon" aria-hidden="true"></span></button><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span></span><span class="sr-only">Toggle navigation</span></button></div></div></header>`;
   (document.querySelector('.page') || document.body).insertAdjacentHTML('afterbegin', header);
 
   const menuToggle = document.querySelector('.nav-toggle');
   const nav = document.querySelector('.site-nav');
   const themeToggle = document.querySelector('.theme-toggle');
-  const themeIcon = themeToggle.querySelector('.theme-toggle-icon');
 
   const updateThemeToggle = () => {
     const dark = document.documentElement.dataset.theme === 'dark';
@@ -29,7 +28,6 @@
     themeToggle.setAttribute('aria-label', label);
     themeToggle.setAttribute('title', label);
     themeToggle.setAttribute('aria-pressed', String(dark));
-    themeIcon.textContent = dark ? '☀︎' : '☾';
   };
 
   themeToggle.addEventListener('click', function () {
