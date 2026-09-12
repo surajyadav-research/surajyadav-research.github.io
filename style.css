@@ -98,7 +98,7 @@ main { max-width: 60em; margin: 1.75em auto 0; padding: 1.25em 1.4em 1.6em; back
 .cv-section > h2 { margin: 0 0 .8em; padding-bottom: .35em; color: var(--ink); border-bottom: 1px solid var(--rule); font-size: 1.2em; font-weight: 400; }
 .cv-list { display: grid; gap: .75em; }
 .cv-item { position: relative; min-height: 5.3em; padding: .9em 11.5em 1em 4.8em; background: var(--panel); border: 1px solid #e6e6e6; border-left: 3px solid var(--accent); border-radius: 0 5px 5px 0; }
-.cv-item::before { content: attr(data-mark); position: absolute; top: 1em; left: .8em; display: grid; place-items: center; width: 3em; height: 3em; color: var(--accent); background: #fff; border: 1px solid #ddd; border-radius: 50%; box-shadow: 0 2px 8px rgba(0,0,0,.06); font: 600 .62em/1 var(--mono); letter-spacing: -.03em; }
+.cv-item::before { content: attr(data-icon); position: absolute; top: 1em; left: .8em; display: grid; place-items: center; width: 3em; height: 3em; background: #fff; border: 1px solid #ddd; border-radius: 50%; box-shadow: 0 2px 8px rgba(0,0,0,.06); font-size: 1.05em; line-height: 1; }
 .cv-period { position: absolute; top: 1em; right: 1em; padding: .2em .55em; color: var(--ink-muted); background: #fff; border: 1px solid #e1e1e1; border-radius: 999px; font: .68em/1.5 var(--mono); white-space: nowrap; }
 .cv-item h3 { margin: 0 0 .12em; font-size: 1em; font-weight: 600; line-height: 1.4; }
 .cv-organization { color: var(--accent); font-size: .84em; line-height: 1.5; }
